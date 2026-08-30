@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubuyobozi - Scholars Link Rwanda</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-main {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .btn-success {
+            width: 100%;
+            padding: 14px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-success:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body style="background-color: #f4f7f6;">
+
+    <!-- Umutwe wa Paji ya Admin -->
+    <header style="background-color: #2c3e50; color: white; text-align: center; padding: 25px 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 2rem;">👑 Dashboard y'Ubuyobozi (Admin)</h1>
+        <p style="margin: 5px 0 0 0; color: #bdc3c7;">Murakaza neza **Tuyishime Fabrice**! Hano ni ho ushyirira amashomo mashya ku rubuga.</p>
+        <a href="index.html" style="color: #3498db; font-weight: bold; text-decoration: underline; font-size: 0.9rem;"><- Subira ku Rubuga rwa Mbere</a>
+    </header>
+
+    <main class="admin-main">
+        <h2 style="color: #2c3e50; text-align: center; margin-bottom: 25px;">➕ Shyiraho Inyandiko nshya (Upload New Document)</h2>
+        
+        <form id="uploadForm">
+            <!-- 1. Hitamo Ikiciro -->
+            <label style="font-weight: bold; color: #333;">1. Hitamo Ikiciro (Category):</label>
+            <select id="categorySelect" class="form-control" onchange="hinduraIgiciro()">
+                <option value="notes">📚 Notes (500 RWF)</option>
+                <option value="papers">📝 Question Papers (300 RWF)</option>
+                <option value="guides">✅ Marking Guides (250 RWF)</option>
+                <option value="reb">🇷🇼 REB Materials (1500 RWF)</option>
+                <option value="tss">🛠️ TSS (TVET) Materials (1500 RWF)</option>
+                <option value="ttc">👩‍🏫 TTC Materials (1000 RWF)</option>
+                <option value="ur">🎓 UR Modules (1700 RWF)</option>
+                <option value="rp">📐 RP / IPRC Materials (2000 RWF)</option>
+            </select>
+
+            <!-- 2. Izina ry'isomo -->
+            <label style="font-weight: bold; color: #333;">2. Izina ry'Inyandiko / Igitabo:</label>
+            <input type="text" id="docTitle" class="form-control" placeholder="Urugero: Geography Senior 5 Notes cyangwa UR Physics Exam">
+
+            <!-- 3. Igiciro Nyacyo kiraza kugaragara -->
+            <label style="font-weight: bold; color: #333;">3. Igiciro kiza ku Rubuga (RWF):</label>
+            <input type="text" id="docPrice" class="form-control" value="500" readonly style="background-color: #e9ecef; font-weight: bold; color: #e74c3c;">
+
+            <!-- 4. Guhitamo file ya PDF -->
+            <label style="font-weight: bold; color: #333;">4. Hitamo File ya PDF mu Mudasobwa:</label>
+            <input type="file" id="docFile" accept=".pdf" class="form-control" style="background-color: #fafafa; padding: 8px;">
+
+            <!-- Buto yo Kwohereza -->
+            <button type="button" onclick="uploadResource()" class="btn-success">Shyiraho ku Rubuga (Publish)</button>
+        </form>
+    </main>
+
+    <!-- Porogaramu duto ifasha guhindura igiciro no kwohereza -->
+    <script>
+        function hinduraIgiciro() {
+            let kiciro = document.getElementById('categorySelect').value;
+            let agasandukuIgiciro = document.getElementById('docPrice');
+            
+            if(kiciro == 'notes') agasandukuIgiciro.value = "500";
+            else if(kiciro == 'papers') agasandukuIgiciro.value = "300";
+            else if(kiciro == 'guides') agasandukuIgiciro.value = "250";
+            else if(kiciro == 'reb') agasandukuIgiciro.value = "1500";
+            else if(kiciro == 'tss') agasandukuIgiciro.value = "1500";
+            else if(kiciro == 'ttc') agasandukuIgiciro.value = "1000";
+            else if(kiciro == 'ur') agasandukuIgiciro.value = "1700";
+            else if(kiciro == 'rp') agasandukuIgiciro.value = "2000";
+        }
+
+        function uploadResource() {
+            let izina = document.getElementById('docTitle').value;
+            let file = document.getElementById('docFile').value;
+            let kiciroIzina = document.getElementById('categorySelect').options[document.getElementById('categorySelect').selectedIndex].text;
+            let igiciro = document.getElementById('docPrice').value;
+
+            if(izina == "" || file == "") {
+                alert("Nyamuneka banza wandike izina ry'isomo kandi uhitemo File ya PDF!");
+                return;
+            }
+
+            alert("WAKOZE NEZA FABRICE!\n\nInyandiko: \"" + izina + "\" yamaze gushyirwa mu kiciro cya " + kiciroIzina + ".\n\nAbaguzi bazajya bayigura kuri 500 RWF mze amafaranga aze kuri TUYISHIME FABRICE (0793475385)!");
+            document.getElementById('uploadForm').reset();
+            hinduraIgiciro();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSS Materials - Scholars Link Rwanda</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .momo-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center; align-items: center;
+            z-index: 1000;
+        }
+        .momo-box {
+            background: white; padding: 30px; border-radius: 10px;
+            max-width: 400px; width: 90%; text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-top: 8px solid #ffcc00;
+        }
+        .momo-input {
+            width: 100%; padding: 12px; margin: 10px 0 15px 0;
+            border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .info-box {
+            background-color: #fffde7;
+            border: 1px dashed #ffd54f;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Umutwe wa Paji ya TSS Materials -->
+    <header style="background-color: #007acc; color: white; text-align: center; padding: 25px 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 2rem;">🛠️ TSS / TVET Materials</h1>
+        <p style="margin: 5px 0; font-size: 1rem; opacity: 0.9;">Ibikoresho n'inyandiko by'amashuri y'imyuga n'ubumenyingiro mu Rwanda</p>
+        <a href="index.html" style="color: white; font-weight: bold; text-decoration: underline; font-size: 0.9rem;"><- Subira Inyuma</a>
+    </header>
+
+    <main style="max-width: 1000px; margin: 30px auto; padding: 0 20px;">
+        <h2>Inyandiko n'Ibitabo bya TVET (Yishyurwa)</h2>
+        <ul style="list-style: none; padding: 0;">
+            <li style="background: white; padding: 15px; margin-bottom: 10px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center;">
+                <span>🛠️ Networking and Cabling Module (Level 3) - <b style="color: #e74c3c;">1500 RWF</b></span>
+                <button onclick="funguraMoMo('Networking and Cabling Module (Level 3)')" style="background: #ffcc00; color: #333; font-weight: bold; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">Gura na MoMo</button>
+            </li>
+            <li style="background: white; padding: 15px; margin-bottom: 10px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center;">
+                <span>🛠️ Bricklaying and Masonry Guide (Level 4) - <b style="color: #e74c3c;">1500 RWF</b></span>
+                <button onclick="funguraMoMo('Bricklaying and Masonry Guide (Level 4)')" style="background: #ffcc00; color: #333; font-weight: bold; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">Gura na MoMo</button>
+            </li>
+        </ul>
+    </main>
+
+    <!-- Agasanduku ka MoMo (Popup Modal) -->
+    <div id="momoModal" class="momo-modal">
+        <div class="momo-box">
+            <h3 style="margin: 0; color: #333;">📱 MTN / Airtel Mobile Money</h3>
+            <p id="momoIgitabo" style="margin: 10px 0 0 0; font-weight: bold; color: #555;"></p>
+            
+            <!-- Hano hahindutse 1500 RWF neza -->
+            <p style="margin: 5px 0 10px 0; color: #e74c3c; font-weight: bold; font-size: 1.1rem;">Igiciro: 1500 RWF</p>
+            
+            <div class="info-box">
+                <p style="margin: 0 0 5px 0; font-weight: bold; color: #333;">Amakuru yo kwishuraho:</p>
+                <p style="margin: 3px 0;">👤 Amazina: <b>TUYISHIME FABRICE</b></p>
+                <p style="margin: 3px 0;">📞 Nimero: <b>0793475385</b></p>
+            </div>
+            
+            <label style="font-weight: bold; color: #333; display: block; text-align: left; font-size: 0.9rem;">Wandike nimero yawe (Umuguzi) yo gukuraho amafaranga:</label>
+            <input type="number" id="phoneInput" class="momo-input" placeholder="Urugero: 078... cyangwa 079...">
+            
+            <button onclick="ishyura()" style="width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 5px; font-weight: bold; font-size: 1rem; cursor: pointer; margin-bottom: 10px;">Emeza Kwishura</button>
+            <button onclick="fungaMoMo()" style="width: 100%; padding: 10px; background: #95a5a6; color: white; border: none; border-radius: 5px; cursor: pointer;">Subika (Cancel)</button>
+        </div>
+    </div>
+
+    <script>
+        let izinaRyIgitabo = "";
+
+        function funguraMoMo(izina) {
+            izinaRyIgitabo = izina;
+            document.getElementById('momoIgitabo').innerText = "Kwishura: " + izina;
+            document.getElementById('momoModal').style.display = 'flex';
+        }
+
+        function fungaMoMo() {
+            document.getElementById('momoModal').style.display = 'none';
+        }
+
+        function ishyura() {
+            let nimeroOmuguzi = document.getElementById('phoneInput').value;
+            if(nimeroOmuguzi.length < 10) {
+                alert("Nyamuneka wandike nimero ya telefone yuzuye!");
+                return;
+            }
+            alert("Wakoze neza!\n\nUbutumwa bwa MoMo bwo kwishura bwa 1500 RWF bwoherejwe kuri telefone yawe (" + nimeroOmuguzi + ").\n\nAmafaranga aratunguka kuri konti ya: TUYISHIME FABRICE (0793475385).\n\nMaze gukanda PIN yawe, inyandiko ya TSS kirahita kimanuka vuba cyane!");
+            fungaMoMo();
+        }
+    </script>
+
+</body>
+</html>
